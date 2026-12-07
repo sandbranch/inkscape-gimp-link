@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inkscape GIMP Link: edit images of an Inkscape drawing in GIMP, keep the layers</title>
+<meta name="description" content="Select an image in Inkscape, Edit in GIMP, paint and add layers, then Send to Inkscape: the drawing updates by itself, and the GIMP layers are kept for the next edit. Embedded images too.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Inkscape GIMP Link: edit in GIMP, keep the layers">
+<meta property="og:description" content="Extensions > Images > Edit in GIMP, then File > Inkscape Link > Send to Inkscape. The image in your drawing updates by itself, and your GIMP layers wait in a .xcf next to it.">
+<meta property="og:url" content="https://sandbranch.github.io/inkscape-gimp-link/">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="kin" aria-label="Related sandbranch tools">
+  <span class="kin-label">sandbranch, Inkscape and GIMP:</span>
+  <a href="https://sandbranch.github.io/inkscape-xcf-export/">GIMP XCF for Inkscape</a>
+  <a href="./" aria-current="page">Inkscape GIMP Link</a>
+  <a href="https://sandbranch.github.io/gimp-blender-link/">GIMP Link for Blender</a>
+</nav>
+
+<div class="frame">
+
+<header class="mast">
+  <p class="crumb"><span class="i">Inkscape</span> extension + <span class="g">GIMP 3</span> plug-in / GPL-3.0-or-later</p>
+  <h1>Edit in <span class="g">GIMP</span>,<br>send back to <span class="i">Inkscape</span>,<br>keep the layers</h1>
+  <p class="lede">In Inkscape, select an image and choose <b>Extensions &gt; Images &gt; Edit in
+  GIMP</b>. Paint and add layers in GIMP, then <b>File &gt; Inkscape Link &gt; Send to
+  Inkscape</b>: the image in your drawing updates by itself, and your GIMP layers are
+  kept for the next edit.</p>
+
+  <div class="trip" role="img" aria-label="Inkscape's Extensions menu with Images, Edit in GIMP; the folder next to the drawing with the image and its xcf; GIMP's File menu with Inkscape Link, Send to Inkscape">
+    <div class="win ink">
+      <div class="tb">Inkscape: drawing.svg</div>
+      <div class="menu"><span>Extensions</span><span class="ind1">Images</span><span class="ind2 pick">Edit in GIMP...</span></div>
+    </div>
+    <div class="folder">
+      <p class="dock-title">next to the drawing</p>
+      <ul>
+        <li><span>drawing.svg</span><span class="by i">Inkscape</span></li>
+        <li><span>drawing_images/</span><span class="by"></span></li>
+        <li class="in1"><span>image1.png</span><span class="by g">Send writes</span></li>
+        <li class="in1"><span>image1.png.xcf</span><span class="by g">your layers</span></li>
+      </ul>
+    </div>
+    <div class="win gimp">
+      <div class="tb">GIMP 3: image1.png.xcf</div>
+      <div class="menu"><span>File</span><span class="ind1">Inkscape Link</span><span class="ind2 pick">Send to Inkscape</span></div>
+    </div>
+  </div>
+  <div class="arrows" aria-hidden="true"><span class="i">opens it in GIMP &#8594;</span><span class="g">&#8592; writes it back, Inkscape reloads</span></div>
+</header>
+
+<div class="page">
+
+<aside class="dock" aria-label="Sections">
+  <p class="dock-title">Layers</p>
+  <div class="dock-mode"><span>Mode: Normal</span><span>100.0</span></div>
+  <ol>
+      <li><a href="#trip"><svg class="eye" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6C4 1 12 1 15 6C12 11 4 11 1 6Z" fill="none" stroke="#333" stroke-width="1.2"/><circle cx="8" cy="6" r="2.2" fill="#333"/></svg><span class="thumb checks"></span><span>The round trip</span></a></li>
+      <li><a href="#what"><svg class="eye" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6C4 1 12 1 15 6C12 11 4 11 1 6Z" fill="none" stroke="#333" stroke-width="1.2"/><circle cx="8" cy="6" r="2.2" fill="#333"/></svg><span class="thumb checks"></span><span>What Edit Externally does not</span></a></li>
+      <li><a href="#get"><svg class="eye" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6C4 1 12 1 15 6C12 11 4 11 1 6Z" fill="none" stroke="#333" stroke-width="1.2"/><circle cx="8" cy="6" r="2.2" fill="#333"/></svg><span class="thumb checks"></span><span>Get it</span></a></li>
+      <li><a href="#tests"><svg class="eye" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6C4 1 12 1 15 6C12 11 4 11 1 6Z" fill="none" stroke="#333" stroke-width="1.2"/><circle cx="8" cy="6" r="2.2" fill="#333"/></svg><span class="thumb checks"></span><span>Tests</span></a></li>
+      <li><a href="#lineage"><svg class="eye" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6C4 1 12 1 15 6C12 11 4 11 1 6Z" fill="none" stroke="#333" stroke-width="1.2"/><circle cx="8" cy="6" r="2.2" fill="#333"/></svg><span class="thumb checks"></span><span>Lineage</span></a></li>
+  </ol>
+</aside>
+
+<main>
+
+<section>
+  <div class="row"><svg class="eye" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6C4 1 12 1 15 6C12 11 4 11 1 6Z" fill="none" stroke="#333" stroke-width="1.2"/><circle cx="8" cy="6" r="2.2" fill="#333"/></svg><span class="thumb checks"></span><h2 id="trip">The round trip</h2><span class="mode">4 steps</span></div>
+  <ol class="steps">
+    <li><div><p>Select an image in your drawing and choose <b>Extensions &gt; Images &gt; Edit in
+      GIMP</b>. If it is embedded, it is first saved next to the drawing, in a folder named
+      <code>&lt;drawing&gt;_images</code>, and linked, so that GIMP can write it back.</p></div>
+<pre class="ls" aria-label="Files after step 1">drawing.svg
+drawing_images/
+  <span class="new">image1.png</span></pre></li>
+    <li class="g"><div><p>GIMP opens it. Paint, add layers, hide some, as you like.</p></div>
+<pre class="ls" aria-label="Files during step 2">drawing.svg
+drawing_images/
+  image1.png</pre></li>
+    <li class="g"><div><p><b>File &gt; Inkscape Link &gt; Send to Inkscape</b>. GIMP writes the visible
+      picture (layers merged, transparency kept, hidden layers left out) to the image file,
+      and saves the layers as <code>&lt;image&gt;.xcf</code> next to it. The picture is written
+      to a temporary file first and then moved into place, so Inkscape never reads a
+      half-written file. Inkscape shows the change by itself.</p></div>
+<pre class="ls" aria-label="Files after step 3">drawing.svg
+drawing_images/
+  <span class="gnew">image1.png</span>      (merged)
+  <span class="gnew">image1.png.xcf</span>  (layers)</pre></li>
+    <li><div><p>Next time, <b>Edit in GIMP</b> opens that <code>.xcf</code>, with all your layers,
+      instead of the flat picture. If the picture changed after GIMP last saved its layers
+      (edited in another program), Edit in GIMP says so; <b>File &gt; Open as Layers</b> in
+      GIMP brings the newer picture in.</p></div>
+<pre class="ls" aria-label="Files opened in step 4">drawing.svg
+drawing_images/
+  image1.png
+  <span class="new">image1.png.xcf</span>  &#8592; opened</pre></li>
+  </ol>
+  <p class="note">Inkscape reloads the image through its own setting <b>Preferences &gt;
+  Imported Images &gt; Automatically reload images</b> (on by default). The names above
+  are an example: an embedded image is saved under its id. Tip: in GIMP, Edit &gt; Keyboard
+  Shortcuts, search "Send to Inkscape", give it a key.</p>
+</section>
+
+<section>
+  <div class="row g"><svg class="eye" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6C4 1 12 1 15 6C12 11 4 11 1 6Z" fill="none" stroke="#333" stroke-width="1.2"/><circle cx="8" cy="6" r="2.2" fill="#333"/></svg><span class="thumb checks"></span><h2 id="what">What Edit Externally does not do</h2><span class="mode">Inkscape 1.x</span></div>
+  <p>Inkscape's own <b>Edit Externally...</b> opens a linked image in another program. This
+  link adds:</p>
+  <ul class="dots">
+    <li><b>Embedded images too.</b> An embedded image is saved next to the drawing and linked,
+      so GIMP can write it back. (Inkscape offers Edit Externally only for linked images.)</li>
+    <li><b>Your layers stay.</b> The drawing gets the flat picture, and GIMP keeps the layers in
+      <code>&lt;image&gt;.xcf</code> for the next edit.</li>
+    <li>A warning when the picture changed after GIMP last saved its layers.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="row"><svg class="eye" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6C4 1 12 1 15 6C12 11 4 11 1 6Z" fill="none" stroke="#333" stroke-width="1.2"/><circle cx="8" cy="6" r="2.2" fill="#333"/></svg><span class="thumb checks"></span><h2 id="get">Get it</h2><span class="mode">no release yet</span></div>
+  <p class="status"><b>No release yet.</b> A packaged release is coming; until then, install
+  both halves from the repository. It is Python only, nothing to build.</p>
+  <h3>Requirements</h3>
+  <ul class="dots">
+    <li>Inkscape 1.2 or later.</li>
+    <li>GIMP 3 with Python (the Ubuntu <code>gimp</code> package has it).</li>
+    <li>Tested with Inkscape 1.4.3 and GIMP 3.2.8 on Ubuntu, both native packages. For a GIMP
+      Flatpak, set the GIMP program in the extension's dialog to
+      <code>flatpak run org.gimp.GIMP</code> (not tested).</li>
+  </ul>
+  <h3>Install</h3>
+<pre><code>git clone https://github.com/sandbranch/inkscape-gimp-link
+cd inkscape-gimp-link
+# symlinks; then restart Inkscape and GIMP
+dev/install.sh
+# to remove them again
+dev/install.sh --uninstall</code></pre>
+  <p class="note">Or copy <code>inkscape/edit_in_gimp.inx</code> and <code>edit_in_gimp.py</code>
+  into Inkscape's extensions folder (<code>~/.config/inkscape/extensions</code>), and the
+  folder <code>gimp/inkscape-link/</code> into GIMP 3's <code>plug-ins</code> folder (such as
+  <code>~/.config/GIMP/3.2/plug-ins</code>), keeping <code>inkscape-link.py</code> executable.</p>
+</section>
+
+<section>
+  <div class="row g"><svg class="eye" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6C4 1 12 1 15 6C12 11 4 11 1 6Z" fill="none" stroke="#333" stroke-width="1.2"/><circle cx="8" cy="6" r="2.2" fill="#333"/></svg><span class="thumb checks"></span><h2 id="tests">Tests</h2><span class="mode">headless</span></div>
+  <p><code>tests/run.sh</code> takes a drawing with an embedded image through Edit in GIMP
+  (without starting GIMP); it must come out linked to a saved copy. GIMP, headless with
+  the plug-in in a throwaway profile, paints on it, sends, reopens its <code>.xcf</code>,
+  adds a half-transparent layer and a hidden one, and sends again; Inkscape's render of
+  the drawing must show exactly that. <code>tests/test_edit_in_gimp.py</code> tests the
+  Inkscape side alone.</p>
+  <p class="note">Inkscape's automatic reload itself happens in its window, so it is not
+  part of the tests.</p>
+</section>
+
+<section class="lineage">
+  <div class="row"><svg class="eye" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6C4 1 12 1 15 6C12 11 4 11 1 6Z" fill="none" stroke="#333" stroke-width="1.2"/><circle cx="8" cy="6" r="2.2" fill="#333"/></svg><span class="thumb checks"></span><h2 id="lineage">Lineage</h2><span class="mode">since 2007</span></div>
+  <dl>
+    <dt>"edit in the gimp" <small>Inkscape wish, 2007</small></dt>
+    <dd>Asked for on Inkscape's tracker in March 2007
+      (<a href="https://bugs.launchpad.net/inkscape/+bug/171824">Launchpad #171824</a>): a
+      context menu entry to open an image in GIMP and have the canvas update afterwards.
+      Jon A. Cruz took it on in May 2008, and
+      <a href="https://web.archive.org/web/2010/http://wiki.inkscape.org/wiki/index.php/Release_notes/0.47">Inkscape 0.47</a>
+      (2009) shipped it: right-click a linked image, <b>Edit externally...</b>, and the image
+      reloads when its file changes on disk.</dd>
+    <dt>Embedded images <small>Inkscape wish, 2012</small></dt>
+    <dd>Edit Externally works for linked images only, so it is greyed out for embedded ones.
+      <a href="https://bugs.launchpad.net/bugs/1077000">Launchpad #1077000</a> asked for
+      embedded images to go through a file too. This link does that: it saves the image next
+      to the drawing and links it.</dd>
+    <dt>Its sibling: <a href="https://sandbranch.github.io/gimp-blender-link/">GIMP Link for Blender</a></dt>
+    <dd>The same round trip between Blender and GIMP 3, for textures: Edit in GIMP, Send to
+      Blender, and the layers stay in an XCF for next time.</dd>
+    <dt>Its cousin: <a href="https://sandbranch.github.io/inkscape-xcf-export/">GIMP XCF for Inkscape</a></dt>
+    <dd>For a whole drawing rather than one image: saves it as a layered XCF, and opens XCF
+      files in Inkscape with their layers. Neither needs the other.</dd>
+  </dl>
+</section>
+
+</main>
+</div>
+
+<footer>
+  <p><b>Inkscape GIMP Link</b> is free software under the
+  <a href="https://github.com/sandbranch/inkscape-gimp-link/blob/main/COPYING">GNU GPL, version 3 or later</a>.</p>
+  <p><a href="https://github.com/sandbranch/inkscape-gimp-link">Source on GitHub</a>
+  <span class="sep">/</span> <a href="https://github.com/sandbranch/inkscape-gimp-link/issues">Issues</a>
+  <span class="sep">/</span> <a href="https://github.com/sandbranch/inkscape-gimp-link#readme">README</a>
+  <span class="sep">/</span> <a href="https://github.com/sandbranch">More from sandbranch</a></p>
+</footer>
+
+</div>
+</body>
+</html>
