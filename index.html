@@ -119,9 +119,24 @@ drawing_images/
 </section>
 
 <section>
-  <div class="row"><svg class="eye" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6C4 1 12 1 15 6C12 11 4 11 1 6Z" fill="none" stroke="#333" stroke-width="1.2"/><circle cx="8" cy="6" r="2.2" fill="#333"/></svg><span class="thumb checks"></span><h2 id="get">Get it</h2><span class="mode">no release yet</span></div>
-  <p class="status"><b>No release yet.</b> A packaged release is coming; until then, install
-  both halves from the repository. It is Python only, nothing to build.</p>
+  <div class="row"><svg class="eye" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6C4 1 12 1 15 6C12 11 4 11 1 6Z" fill="none" stroke="#333" stroke-width="1.2"/><circle cx="8" cy="6" r="2.2" fill="#333"/></svg><span class="thumb checks"></span><h2 id="get">Get it</h2><span class="mode">v0.1.0</span></div>
+  <p>Release 0.1.0 (<a href="https://github.com/sandbranch/inkscape-gimp-link/releases/tag/v0.1.0">release notes</a>,
+  <a href="https://github.com/sandbranch/inkscape-gimp-link/releases/download/v0.1.0/SHA256SUMS">SHA256SUMS</a>)
+  has a zip for each half. Unzip
+  <a href="https://github.com/sandbranch/inkscape-gimp-link/releases/download/v0.1.0/inkscape-gimp-link-0.1.0.zip"><code>inkscape-gimp-link-0.1.0.zip</code></a>
+  into Inkscape's user extensions folder and restart Inkscape:</p>
+<pre><code>mkdir -p ~/.config/inkscape/extensions
+unzip inkscape-gimp-link-0.1.0.zip -d ~/.config/inkscape/extensions</code></pre>
+  <p>so that you have <code>~/.config/inkscape/extensions/edit-in-gimp/</code>. With the
+  Inkscape Flatpak the folder is
+  <code>~/.var/app/org.inkscape.Inkscape/config/inkscape/extensions</code>; Edit &gt;
+  Preferences &gt; System &gt; User extensions shows it. For the GIMP half, unpack
+  <a href="https://github.com/sandbranch/inkscape-gimp-link/releases/download/v0.1.0/inkscape-gimp-link-0.1.0-gimp.zip"><code>inkscape-gimp-link-0.1.0-gimp.zip</code></a>
+  into GIMP's plug-in folder:</p>
+<pre><code>mkdir -p ~/.config/GIMP/3.2/plug-ins
+unzip inkscape-gimp-link-0.1.0-gimp.zip -d ~/.config/GIMP/3.2/plug-ins</code></pre>
+  <p class="status">Python only, nothing to build. Checked with the native Inkscape 1.4.3
+  on Linux. <code>INSTALL.txt</code> in the folder says how to uninstall.</p>
   <h3>Requirements</h3>
   <ul class="dots">
     <li>Inkscape 1.2 or later.</li>
@@ -130,7 +145,7 @@ drawing_images/
       Flatpak, set the GIMP program in the extension's dialog to
       <code>flatpak run org.gimp.GIMP</code> (not tested).</li>
   </ul>
-  <h3>Install</h3>
+  <h3>Or install from the repository</h3>
 <pre><code>git clone https://github.com/sandbranch/inkscape-gimp-link
 cd inkscape-gimp-link
 # symlinks; then restart Inkscape and GIMP
