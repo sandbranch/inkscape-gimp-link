@@ -25,6 +25,29 @@ setting **Preferences > Imported Images > Automatically reload images**
 The picture is written to a temporary file first and then moved into
 place, so Inkscape never reads a half-written file.
 
+## Download
+
+[Release 0.1.0](https://github.com/sandbranch/inkscape-gimp-link/releases/tag/v0.1.0) has a zip for each half.
+Unzip [`inkscape-gimp-link-0.1.0.zip`](https://github.com/sandbranch/inkscape-gimp-link/releases/download/v0.1.0/inkscape-gimp-link-0.1.0.zip)
+into Inkscape's user extensions folder and restart Inkscape:
+
+    mkdir -p ~/.config/inkscape/extensions
+    unzip inkscape-gimp-link-0.1.0.zip -d ~/.config/inkscape/extensions
+
+so that you have `~/.config/inkscape/extensions/edit-in-gimp/`. With the
+Inkscape Flatpak the folder is
+`~/.var/app/org.inkscape.Inkscape/config/inkscape/extensions`; Edit >
+Preferences > System > User extensions shows it. For the GIMP half,
+unpack [`inkscape-gimp-link-0.1.0-gimp.zip`](https://github.com/sandbranch/inkscape-gimp-link/releases/download/v0.1.0/inkscape-gimp-link-0.1.0-gimp.zip)
+into GIMP's plug-in folder:
+
+    mkdir -p ~/.config/GIMP/3.2/plug-ins
+    unzip inkscape-gimp-link-0.1.0-gimp.zip -d ~/.config/GIMP/3.2/plug-ins
+
+Python only, nothing to build. Checked with the native Inkscape 1.4.3 on
+Linux; `INSTALL.txt` in the folder says how to uninstall. Or install from
+the repository as below.
+
 ## Install
 
     dev/install.sh            # symlinks; then restart Inkscape and GIMP
